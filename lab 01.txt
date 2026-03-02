@@ -1,0 +1,221 @@
+#include<iostream>
+using namespace std;
+void showElements(int array[]){
+	for (int k = 0; k < 5; k++){
+		cout << "Element in: " << k + 1 << " index is: " << array[k] << endl;
+	}
+}
+void arrageAssending(int array[]){ //  21,1,45,87,33,90,66,22
+	for (int i = 0; i < 5; i++){   // 21
+		for (int j = i + 1; j < 5; j++){ // 1
+			if (array[i]>array[j]){
+				int temp = array[i];
+				array[i] = array[j];
+				array[j] = temp;
+			}
+		}
+	}
+}
+void aftershowElements(int array[]){
+	for (int i = 0; i < 5; i++){
+		cout << array[i] << " ";
+	}
+}
+int main() {
+	int array[10];
+	cout << "Enter Elements in an array: ";
+	for (int j = 0; j < 5; j++){
+		cin >> array[j];
+	}
+	cout << "Elements is: " << endl;
+	showElements(array);
+	arrageAssending(array);
+	cout << "After Arranging these Elements is: " << endl;
+	aftershowElements(array);
+
+	system("pause");
+	return 0;
+}
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+template <typename T>
+void showElements(T arr[], int size) {
+	for (int i = 0; i < size; i++) {
+		cout << arr[i] << " ";
+	}
+	cout << endl;
+}
+
+template <typename T>
+void afterSorting(T arr[], int size) {
+	for (int i = 0; i < size - 1; i++) {
+		int minIndex = i;
+
+		for (int j = i + 1; j < size; j++) {
+			if (arr[j] < arr[minIndex]) {
+				minIndex = j;
+			}
+		}
+
+		T temp = arr[i];
+		arr[i] = arr[minIndex];
+		arr[minIndex] = temp;
+	}
+}
+
+int main() {
+
+	int intArray[5] = { 64, 25, 12, 22, 11 };
+	cout << "Original integer array: ";
+	showElements(intArray, 5);
+
+	afterSorting(intArray, 5);
+
+	cout << "Sorted integer array: ";
+	showElements(intArray, 5);
+
+	string stringArray[4] = { "apple", "orange", "banana", "grape" };
+	cout << "\nOriginal string array: ";
+	showElements(stringArray, 4);
+
+	afterSorting(stringArray, 4);
+
+	cout << "Sorted string array: ";
+	showElements(stringArray, 4);
+
+	system("pause");
+	return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int linearSearch(int arr[], int size, int value) {
+	for (int i = 0; i < size; i++) {
+		if (arr[i] == value) {
+			return i;   // Value found
+		}
+	}
+	return -1;  // Value not found
+}
+
+int main() {
+	int arr[5] = { 10, 25, 30, 45, 50 };
+	int value;
+
+	cout << "Enter value to search: ";
+	cin >> value;
+
+	int result = linearSearch(arr, 5, value);
+
+	if (result != -1)
+		cout << "Value found at index: " << result << endl;
+	else
+		cout << "Value not found in array." << endl;
+
+	system("pause");
+	return 0;
+}
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Template Binary Search Function
+template <typename T, int size>
+int binarySearch(T(&arr)[size], T value) {
+	int low = 0;
+	int high = size - 1;
+
+	while (low <= high) {
+		int mid = (low + high) / 2;
+
+		if (arr[mid] == value) {
+			return mid;  // Value found
+		}
+		else if (arr[mid] < value) {
+			low = mid + 1;  // Search upper half
+		}
+		else {
+			high = mid - 1; // Search lower half
+		}
+	}
+
+	return -1;  // Value not found
+}
+
+// Template to print result
+template <typename T>
+void printSearchResult(int index, T key) {
+	if (index != -1)
+		cout << "Key \"" << key << "\" found at index: " << index << endl;
+	else
+		cout << "Key \"" << key << "\" not found in array." << endl;
+}
+
+int main() {
+
+	// Integer test (MUST be sorted)
+	int intArray[5] = { 11, 12, 22, 25, 64 };
+	int intKey = 22;
+	int intIndex = binarySearch(intArray, intKey);
+	printSearchResult(intIndex, intKey);
+
+	// Float test (sorted)
+	float floatArray[4] = { 0.57, 1.62, 2.71, 3.14 };
+	float floatKey = 2.71;
+	int floatIndex = binarySearch(floatArray, floatKey);
+	printSearchResult(floatIndex, floatKey);
+
+	// String test (sorted alphabetically)
+	string stringArray[4] = { "apple", "banana", "grape", "orange" };
+	string stringKey = "grape";
+	int stringIndex = binarySearch(stringArray, stringKey);
+	printSearchResult(stringIndex, stringKey);
+
+	system("pause");
+	return 0;
+}
+
+
+
+
+
+
+
+
+
+
